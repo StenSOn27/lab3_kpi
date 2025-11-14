@@ -1,0 +1,65 @@
+﻿@startuml OnlineStoreOrderFlowFixed
+
+actor Customer
+participant "Web application" as WebApp
+participant API
+database Database
+actor "Payment Service" as PaymentService
+
+
+Customer -> WebApp: 1. Browse Products
+WebApp -> API: 2. Request products list
+API -> Database: 3. Retrieve products list
+Database --> API: 4. Return products list
+API --> WebApp: 5. Send products data
+WebApp --> Customer: 6. Display products
+
+Customer -> WebApp: 7. Start order
+WebApp -> API: 8. Create Empty order record
+API -> Database: 9. Insert order with status "Pending"
+Database --> API: 10. Return new order ID
+API --> WebApp: 11. Confirm order created
+
+group loop
+    Customer -> WebApp: 12. Add product to order(choose quantity)
+    WebApp -> API: 13. Check product availability
+    API -> Database: 14. Retrieve stock information
+    Database --> API: 15. Return stock information
+
+    alt Product available
+        API -> Database: 16. Insert product to order items
+        Database --> API: 17. Confirm item added
+        API --> WebApp: 18. Notify success
+        WebApp --> Customer: 19. Show added product
+    else Product not available
+        API --> WebApp: 20. Notify insufficient stock
+        WebApp --> Customer: 21. Show error message
+    end
+end
+
+Customer -> WebApp: 22. Confirm order
+WebApp -> API: 23. Validate order and total price
+API -> Database: 24. Update order status "Awaiting payment"
+Database --> API: 25. Confirmation Saved
+
+WebApp -> API: 26. Request payment link
+API -> PaymentService: 27. Create payment session
+PaymentService --> API: 28. Return payment url
+API --> WebApp: 29. Send payment url
+WebApp --> Customer: 30. Display payment link/button
+
+Customer -> PaymentService: 31. User clicks payment link (redirect to payment service)
+PaymentService --> API: 32. Payment result
+
+alt Payment success
+    API -> Database: 33. Update order status "Paid"
+    Database --> API: 34. Confirmation
+    API --> WebApp: 35. Send confirmation
+    WebApp --> Customer: 36. Display success message
+else Payment failed
+    API -> Database: 37. Update order status "Failed"
+    Database --> API: 38. Confirmation
+    API --> WebApp: 39. Send failure notice
+    WebApp --> Customer: 40. Display payment error
+end
+@enduml
