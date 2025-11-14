@@ -1,8 +1,8 @@
-﻿Lab3 KPI
+﻿﻿Lab3 KPI
 
 Project structure:
-
-LAB3_KPI/
+```
+lab3_kpi/
 ├── Declarative/
 │   ├── lab3.puml
 │   └── plantuml_lab3.svg
@@ -11,3 +11,4 @@ LAB3_KPI/
 │   └── lab3.drawio.xml
 ├── LICENSE
 └── README.md
+```
