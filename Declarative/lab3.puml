@@ -54,12 +54,14 @@ PaymentService --> API: 32. Payment result
 alt Payment success
     API -> Database: 33. Update order status "Paid"
     Database --> API: 34. Confirmation
-    API --> WebApp: 35. Send confirmation
-    WebApp --> Customer: 36. Display success message
 else Payment failed
-    API -> Database: 37. Update order status "Failed"
-    Database --> API: 38. Confirmation
-    API --> WebApp: 39. Send failure notice
-    WebApp --> Customer: 40. Display payment error
+    API -> Database: 35. Update order status "Failed"
+    Database --> API: 36. Confirmation
 end
+
+API -> WebApp: 37. Return payment status message
+WebApp --> Customer: 38. Send Payment Status Message
+
+Customer --> Customer: 39. Read Payment Status Message
+
 @enduml
